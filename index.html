@@ -6,14 +6,14 @@
 <meta name="robots" content="noindex">
 <title>Café Primmo · Cafetería en el centro</title>
 <meta name="description" content="Café, sándwiches y almuerzos en Moneda 1412, desde las 7:30.">
-<meta name="theme-color" content="#211514">
+<meta name="theme-color" content="#000000">
 <meta property="og:title" content="Café Primmo · Cafetería en el centro">
 <meta property="og:description" content="Café, sándwiches y almuerzos en Moneda 1412, desde las 7:30.">
 <meta property="og:image" content="https://mmedinacode.github.io/Cafe-Primmo-Web/fotos/portada.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%23211514%27/%3E%3Ctext%20x%3D%2732%27%20y%3D%2745%27%20font-family%3D%27sans-serif%27%20font-size%3D%2738%27%20font-weight%3D%27700%27%20text-anchor%3D%27middle%27%20fill%3D%27%23fff%27%3EP%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27/%3E%3Cpath fill=%27%23e61e16%27 d=%27M10 21h21v22H10z%27/%3E%3Cpath fill=%27%235223a8%27 d=%27M33 21h21v22H33z%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600&amp;family=Figtree:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600&amp;family=Figtree:wght@400;500;600&amp;family=Cabin+Sketch:wght@700&amp;family=Patrick+Hand&amp;display=swap">
 <link rel="stylesheet" href="estilos.css">
 <script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('anda')</script>
 </head>
@@ -31,41 +31,33 @@
 
 <main id="contenido" tabindex="-1">
 <section class="apartado activo" id="inicio">
-  <div class="camino">
-    <div class="escenario">
-      <img src="fotos/q-303.webp" alt="" style="object-position:50% 45%" loading="lazy" fetchpriority="low">
-      <img src="fotos/q-224.webp" alt="" style="object-position:50% 60%" loading="lazy" fetchpriority="low">
-      <img src="fotos/p-Primmo-5.webp" alt="Entrada de Café Primmo en calle Moneda" style="object-position:40% 45%" fetchpriority="high">
-      <div class="escena">
-        <h1>Tu pausa en pleno centro</h1>
-        <p class="bajada">Café, sándwiches y almuerzos en Moneda 1412, desde las 7:30.</p>
-        <p class="estado"><span class="status-dot"></span><span id="statusText"></span></p>
-        <p class="botones"><a class="boton claro" href="#carta">Ver la carta</a><a class="boton linea" href="#visitanos">Cómo llegar</a></p>
-      </div>
-      <div class="escena">
-        <h2>De la carta</h2>
-        <ul id="barra"></ul>
-      </div>
-      <div class="escena">
-        <h2>Te esperamos</h2>
-        <p class="bajada">Moneda 1412, Santiago</p>
-        <p class="botones"><a class="boton claro" href="https://www.google.com/maps/dir/?api=1&amp;destination=Caf%C3%A9%20Primmo%2C%20Moneda%201412%2C%20Santiago" target="_blank" rel="noopener">Abrir en Google Maps</a><a class="boton linea" href="https://wa.me/56941465658?text=Hola%2C%20quiero%20hacer%20una%20consulta" target="_blank" rel="noopener">Escribir por WhatsApp</a></p>
-      </div>
-    </div>
+  <div class="entrada">
+    <img class="luces" src="fotos/salon.webp" alt="">
+    <h1><svg viewBox="84 134 278 126" role="img" aria-label="Café Primmo"><path class="letras" fill="#fff" d="M159.6 195.0L159.0 195.3L158.7 195.5L158.5 196.3L158.5 237.0L158.7 237.5L159.5 238.0L169.0 238.0L169.4 237.9L169.7 237.5L169.9 237.0L169.8 196.1L169.3 195.3L168.4 195.0ZM154.1 194.9L152.5 194.8L147.0 195.0L146.0 195.1L143.3 196.1L141.0 197.4L139.3 198.8L138.0 200.1L137.0 201.4L135.5 204.0L135.0 205.0L134.7 206.6L134.2 208.0L133.7 212.0L133.7 236.0L133.8 237.3L134.0 237.6L134.5 238.0L144.0 238.0L144.4 237.9L144.8 237.4L144.8 214.7L145.2 210.4L146.4 208.0L147.6 206.6L148.5 206.0L150.8 205.3L152.5 205.0L154.0 205.0L154.7 204.6L154.9 204.0L154.9 195.9L154.7 195.3ZM334.1 194.9L331.9 195.3L328.5 196.5L327.3 197.0L324.5 198.8L322.6 200.3L320.3 202.9L318.0 206.1L317.1 208.0L316.2 210.3L315.2 215.5L315.3 219.0L315.8 220.8L316.1 223.1L317.3 226.0L318.0 227.5L319.3 229.5L321.0 231.5L322.9 233.5L324.3 234.6L326.0 235.8L329.9 237.6L331.0 238.0L335.8 238.9L339.8 238.9L341.1 238.7L345.3 237.8L346.8 237.0L348.4 236.5L352.0 234.0L354.7 231.4L355.7 230.1L356.8 228.5L357.9 226.4L359.1 223.2L359.7 220.5L360.0 217.2L359.7 213.6L358.7 209.5L358.2 208.5L357.7 207.0L357.0 206.0L356.5 205.0L354.7 202.5L352.8 200.5L351.1 199.0L349.7 198.0L347.5 196.9L345.7 196.0L344.4 195.7L343.0 195.1L339.1 194.7ZM335.9 205.4L339.8 205.5L340.3 205.7L342.0 206.1L343.5 207.0L344.5 207.7L346.5 209.7L347.6 211.4L348.9 215.2L348.8 219.1L348.3 220.3L348.0 221.6L346.8 223.5L345.6 225.0L344.3 226.1L343.3 226.8L341.5 227.7L340.0 228.1L339.0 228.3L337.0 228.3L334.9 228.0L334.0 227.8L332.0 226.8L329.9 225.1L328.3 223.4L327.0 221.0L326.4 219.1L326.1 217.0L326.1 215.8L326.3 214.9L327.0 212.7L328.2 210.4L329.0 209.3L331.6 207.0L333.5 206.0ZM177.1 203.4L176.1 205.5L175.5 207.7L175.0 211.5L175.0 237.1L175.1 237.6L175.4 237.9L175.8 238.0L185.0 238.1L185.8 237.7L186.0 237.0L186.0 217.1L186.1 212.1L186.8 210.0L187.2 209.2L188.0 208.0L188.5 207.5L190.8 206.0L191.9 205.7L194.3 205.3L195.9 205.5L197.5 206.0L199.3 207.0L200.6 208.6L201.6 211.2L201.9 212.4L202.0 214.6L202.0 237.0L202.2 237.5L202.5 237.9L203.0 238.0L212.4 238.0L212.8 237.9L213.2 237.5L213.4 237.0L213.3 213.7L213.5 212.0L214.0 209.8L214.9 208.4L215.6 207.5L216.5 206.8L217.8 206.0L220.8 205.3L221.9 205.3L224.9 206.0L226.3 206.9L227.8 208.5L228.9 210.8L229.0 211.7L229.3 216.5L229.2 235.4L229.3 237.0L229.5 237.5L229.7 237.8L230.4 238.0L239.3 238.0L240.0 237.8L240.4 237.5L240.5 237.0L240.5 212.5L240.0 208.3L239.5 206.5L238.8 204.5L237.4 202.0L236.0 200.4L234.3 198.7L231.7 197.0L229.7 196.0L228.6 195.7L227.0 195.0L224.1 194.7L220.2 194.7L216.5 195.2L215.2 195.8L213.8 196.2L211.5 197.4L208.4 199.9L207.5 200.0L205.5 198.5L203.5 197.1L201.3 196.0L200.5 195.9L199.2 195.2L195.7 194.7L190.7 194.8L188.0 195.2L185.0 196.3L183.0 197.3L181.4 198.4L179.0 200.6L178.0 201.9ZM247.4 203.5L246.1 206.8L245.8 208.2L245.2 212.2L245.2 237.0L245.4 237.5L245.7 237.8L246.7 238.1L255.2 238.0L255.8 237.9L256.3 237.4L256.5 236.7L256.5 212.1L257.2 209.7L258.0 208.4L259.3 207.1L261.0 206.1L263.5 205.4L265.6 205.4L267.6 206.0L269.1 206.9L270.6 208.5L271.3 209.7L271.8 211.0L272.1 212.6L272.2 215.3L272.2 237.1L272.4 237.5L272.7 237.9L273.2 238.0L276.2 238.0L282.0 238.1L282.8 237.9L283.1 237.5L283.3 237.1L283.4 236.0L283.3 214.6L283.9 210.6L284.3 209.6L285.0 208.6L286.4 207.1L288.1 206.1L289.2 205.8L290.5 205.6L293.5 205.8L295.5 206.5L296.5 207.2L297.6 208.4L298.5 209.5L299.0 210.7L299.4 212.5L299.5 237.5L299.9 237.9L300.3 238.0L309.8 238.0L310.3 237.9L310.6 237.5L310.8 237.1L310.8 211.9L310.3 208.3L309.5 205.7L308.6 203.7L307.4 201.8L304.9 199.1L303.8 198.2L302.1 197.1L300.0 196.0L299.1 195.9L297.5 195.2L296.2 195.0L292.5 194.6L288.0 194.9L286.5 195.1L283.5 196.1L281.4 197.2L279.9 198.2L278.1 199.6L277.5 199.7L273.7 197.0L271.7 196.0L270.5 195.7L269.4 195.2L265.0 194.6L263.0 194.6L258.3 195.1L257.0 195.7L255.5 196.1L254.3 196.7L252.5 197.8L250.6 199.3L249.0 201.0ZM118.5 197.1L116.5 196.1L115.1 195.8L113.4 195.1L112.5 195.0L107.6 194.6L104.3 194.9L102.3 195.2L98.8 196.5L97.0 197.3L95.5 198.3L94.1 199.3L91.7 201.5L90.2 203.3L89.1 205.0L87.0 209.3L86.2 212.2L85.8 215.4L85.8 256.8L86.1 257.5L86.7 257.7L96.1 257.7L96.8 257.3L97.0 256.8L96.9 236.7L97.0 236.2L97.3 236.0L98.1 236.0L99.6 236.9L102.1 237.9L103.7 238.3L106.6 238.8L110.2 238.9L111.6 238.7L115.3 237.9L119.4 236.0L122.5 233.7L123.4 232.9L125.4 230.6L126.8 228.6L127.5 227.3L128.6 224.8L129.5 221.6L129.8 220.4L130.0 217.4L130.0 214.8L129.8 212.7L128.8 208.9L127.0 205.0L125.8 203.4L124.3 201.6L122.0 199.4ZM107.0 205.3L109.5 205.3L111.7 205.9L114.0 207.0L115.3 208.0L116.8 209.7L117.7 211.2L118.6 213.1L119.1 215.5L119.0 219.1L118.9 219.9L117.7 222.5L116.7 224.0L115.3 225.5L113.3 227.0L111.7 227.9L109.4 228.3L106.9 228.3L104.5 228.0L103.0 227.4L101.5 226.5L100.1 225.2L99.0 223.8L98.2 222.6L97.2 220.4L96.8 218.4L96.8 215.5L97.1 213.8L98.2 211.3L99.1 209.9L100.9 208.0L102.5 206.8L103.7 206.2ZM163.1 175.6L160.7 176.1L159.5 176.9L158.3 177.9L157.1 179.5L156.5 181.5L156.4 182.7L156.6 184.6L157.0 185.7L158.0 187.4L159.2 188.5L161.7 189.8L164.5 190.0L166.0 189.7L167.5 189.0L169.4 187.4L170.7 185.1L171.0 183.9L171.0 182.0L170.7 180.6L170.3 179.6L169.5 178.4L168.2 177.0L167.4 176.5L165.9 175.9L164.4 175.6Z"/><path class="rojo" fill="#e61e16" d="M246.8 136.4h53.7v50.2h-53.7z"/><path class="morado" fill="#5223a8" d="M304.8 136.4h53.4v50.2h-53.4z"/></svg></h1>
+    <p class="lema">Tu pausa en pleno centro</p>
+    <p class="bajada">Café, sándwiches y almuerzos en Moneda 1412, desde las 7:30.</p>
+    <p class="estado"><span class="status-dot"></span><span id="statusText"></span></p>
+    <p class="botones"><a class="boton claro" href="#carta">Ver la carta</a><a class="boton linea" href="#visitanos">Cómo llegar</a></p>
   </div>
   <div class="salida">
     <div class="ancho bloque">
-      <div class="titular"><h2>También hay</h2><a class="enlace" href="#carta">Ver la carta completa</a></div>
+      <div class="titular"><h2 id="momento">De la carta</h2><a class="enlace" href="#carta">Ver la carta completa</a></div>
+      <div id="fichas" class="fichas" role="group" aria-label="Elegir una parte de la carta"></div>
       <ul id="destacados" class="destacados"></ul>
     </div>
   </div>
   <div class="velo">
-    <div class="ancho par">
-      <img src="fotos/q-213.webp" alt="Quiche con ensalada y un té helado" loading="lazy">
-      <div>
+    <div class="ancho">
+      <div class="pizarra">
+        <svg class="tiza taza" viewBox="0 0 130 130" aria-hidden="true"><path pathLength="1" d="M22 62h70c1 30-9 48-35 48S21 92 22 62z"/><path pathLength="1" d="M91 70c24-5 25 27-5 27"/><path pathLength="1" d="M10 119c22 9 72 9 94 0"/><g class="vapor"><path pathLength="1" d="M40 50c-9-11 9-17 0-30"/><path pathLength="1" d="M57 48c-9-13 9-20 0-36"/><path pathLength="1" d="M74 50c-9-11 9-17 0-30"/></g></svg>
         <h2>Almuerzo resuelto</h2>
-        <p class="grande-texto">Menú Ejecutivo a $10.900: entrada, fondo a elección, postre, iced tea y café. Si andas apurado, el Menú Exprés cuesta $7.200.</p>
-        <p class="botones"><a class="boton" href="https://wa.me/56941465658?text=Hola%2C%20quiero%20hacer%20una%20consulta" target="_blank" rel="noopener">Escribir por WhatsApp</a></p>
+        <div class="menus">
+          <div><h3><span>Menú Ejecutivo</span><b>$10.900</b></h3><p>Entrada, fondo a elección, postre, iced tea y café.</p></div>
+          <div><h3><span>Menú Exprés</span><b>$7.200</b></h3><p>Uno de los cinco fondos del día. Con iced tea, $700 más.</p></div>
+        </div>
+        <p class="hoy">Cinco fondos a elección, que van rotando</p>
+        <p class="botones"><a class="boton claro" href="https://wa.me/56941465658?text=Hola%2C%20%C2%BFqu%C3%A9%20fondos%20tienen%20hoy%20en%20el%20Men%C3%BA%20Ejecutivo%3F" target="_blank" rel="noopener">Preguntar el fondo de hoy</a></p>
+        <svg class="tiza plato" viewBox="0 0 170 130" aria-hidden="true"><path pathLength="1" d="M85 20a45 45 0 1 0 .1 0z"/><path pathLength="1" d="M85 36a29 29 0 1 0 .1 0z"/><path pathLength="1" d="M18 22v26c0 9 14 9 14 0V22M25 22v88"/><path pathLength="1" d="M146 110V22c-12 8-13 38-1 46"/></svg>
       </div>
     </div>
   </div>
@@ -86,7 +78,7 @@
   </div>
   <div class="ancho par bloque">
     <div><h2>Rojo, madera y pizarra</h2><p class="grande-texto">Un café con decoración retro a pasos de La Moneda, para desayunar, almorzar o hacer una pausa.</p></div>
-    <img src="fotos/p-Primmo-5.webp" alt="Puertas rojas de Café Primmo" loading="lazy">
+    <img src="fotos/salon.webp" alt="Salón de Café Primmo, con mesas de madera, lámparas y muros de pizarra" loading="lazy">
   </div>
   <div class="velo">
     <div class="ancho">

@@ -180,33 +180,36 @@ for (const c of Object.values(MENU)) {
   }
   document.getElementById('lista').append(crear('h2', '', c.label), ul);
 }
-// Portada: el primer producto con foto de cada categoría y luego los que sigan. Tres van en la barra y tres abajo. Salen de la carta, así el precio nunca queda distinto.
-const conFoto = Object.values(MENU).map(c => c.items.filter(i => i.img));
-const todos = Object.values(MENU).map(c => c.items);
-const elegidos = [...conFoto.map(l => l[0]), ...conFoto.flatMap(l => l.slice(1)), ...todos.map(l => l[0]), ...todos.flat()].filter((i, n, todos) => i && todos.indexOf(i) === n);
-for (const i of elegidos.slice(0, 3)) {
-  const li = crear('li', ''); li.append(crear('span', '', i.n)); if (i.p) li.append(crear('span', 'price', precio(i.p)));
-  document.getElementById('barra').append(li);
+// Portada: una tira con los productos con foto de cada parte de la carta. Parte por lo que viene a esa hora: desayuno, almuerzo o algo dulce.
+const partes = Object.values(MENU).map(c => ({ label: c.label, items: c.items.filter(i => i.img).slice(0, 6) })).filter(c => c.items.length);
+const hora = +new Intl.DateTimeFormat('en-GB', { hour: 'numeric', timeZone: 'America/Santiago' }).format();
+const [frase, busca] = hora < 12 ? ['Para empezar el día', /promo|desayuno/i] : hora < 16 ? ['Para la hora de almuerzo', /s[aá]ndwich|almuerzo/i] : ['Para la tarde', /pastel|dulce|torta/i];
+const tira = document.getElementById('destacados'), fichas = document.getElementById('fichas');
+function servir(parte) {
+  tira.replaceChildren(...parte.items.map((i, n) => {
+    const li = crear('li', ''), a = crear('a', ''), im = crear('img', ''), marco = crear('span', 'foto');
+    a.href = '#carta'; ponerFoto(im, i.img); marco.append(im); li.style.setProperty('--i', n);
+    a.append(marco, crear('span', 'name', i.n), crear('span', 'price', precio(i.p)));
+    li.append(a);
+    return li;
+  }));
+  tira.scrollLeft = 0;
+  for (const b of fichas.children) b.setAttribute('aria-pressed', b.textContent === parte.label);
 }
-for (const i of elegidos.slice(3, 6).filter(i => i.img)) {
-  const li = crear('li', ''), a = crear('a', ''), im = crear('img', '');
-  a.href = '#carta'; ponerFoto(im, i.img);
-  a.append(im, crear('span', 'name', i.n), crear('span', 'price', precio(i.p)));
-  li.append(a);
-  document.getElementById('destacados').append(li);
-}
-if (!document.querySelector('#destacados li')) document.getElementById('destacados').closest('.bloque').hidden = true;
+if (partes.length) {
+  for (const p of partes) { const b = crear('button', '', p.label); b.type = 'button'; b.onclick = () => servir(p); fichas.append(b); }
+  const deAhora = partes.find(p => busca.test(p.label));
+  if (deAhora) document.getElementById('momento').textContent = frase;
+  servir(deAhora || partes[0]);
+  const b = fichas.querySelector('[aria-pressed=true]'); fichas.scrollLeft = b.offsetLeft - 20;
+} else tira.closest('.bloque').hidden = true;
 if (document.documentElement.classList.contains('anda')) {
   // Los bloques suben suave la primera vez que se ven, uno tras otro dentro de su grupo.
   const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }, { rootMargin: '0px 0px -8% 0px' });
-  for (const e of document.querySelectorAll('.salida .titular,.destacados li,.par>*,.velo h2,.cuidados>div,.galeria img,#lista h2,.menu-item,.resenas figure')) {
+  for (const e of document.querySelectorAll('.salida .titular,.fichas,.par>*,.velo h2:not(.pizarra h2),.cuidados>div,.galeria img,#lista h2,.menu-item,.resenas figure')) {
     e.style.setProperty('--i', [...e.parentNode.children].indexOf(e) % 4);
     e.classList.add('sube'); io.observe(e);
   }
-  // El recorrido lo mueve el navegador. Los que aún no saben (iPhone antes de iOS 26, Firefox) lo reciben desde aquí.
-  if (!CSS.supports('animation-timeline: view()')) {
-    const camino = document.querySelector('.camino'), escenario = camino.firstElementChild;
-    const avanzar = () => camino.style.setProperty('--p', Math.min(1, Math.max(0, scrollY / (camino.offsetHeight - escenario.offsetHeight || 1))));
-    addEventListener('scroll', avanzar, { passive: true }); avanzar();
-  }
+  const p = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { document.querySelector('.pizarra').classList.add('escrita'); p.disconnect(); } }, { rootMargin: '0px 0px -30% 0px' });
+  p.observe(document.querySelector('.pizarra'));
 }

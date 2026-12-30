@@ -1,5 +1,5 @@
 /* Todo el fondo es un solo recorrido: petróleo arriba, claro al medio, petróleo abajo. Ninguna sección corta en seco. */
-:root{--noche:#211514;--claro:#f8f4f1;--velo:#ecdcd5;--medio:#a8655a;--tinta:#241816;--suave:#64504b;--acento:#a32a22;--linea:#dfd0c9;--suelta:cubic-bezier(.22,1,.36,1);--menu:0px}
+:root{--noche:#000;--claro:#f8f4f1;--velo:#ecdcd5;--medio:#a8655a;--tinta:#241816;--suave:#64504b;--acento:#c4160f;--linea:#dfd0c9;--suelta:cubic-bezier(.22,1,.36,1);--menu:0px}
 *{box-sizing:border-box}
 html{background:var(--noche)}
 body{margin:0;background:var(--claro);color:var(--tinta);font:1.0625rem/1.55 Figtree,system-ui,sans-serif}
@@ -24,13 +24,13 @@ header{position:sticky;top:0;z-index:4;background:var(--noche);color:#fff}
 nav a{display:flex;align-items:center;justify-content:center;min-height:48px;text-decoration:none;font-weight:500;color:rgb(255 255 255/.8)}
 nav a:hover,nav a[aria-current]{color:#fff}
 nav{position:relative}
-.riel{position:absolute;left:0;top:0;height:3px;background:#f0897c;transition:transform .35s var(--suelta),width .35s var(--suelta)}
+.riel{position:absolute;left:0;top:0;height:3px;background:#e61e16;transition:transform .35s var(--suelta),width .35s var(--suelta)}
 
 /* Cabeza de cada apartado: la foto se desvanece en el petróleo y este en el claro */
 .cabeza{--baja:90px;position:relative;isolation:isolate;overflow:clip;display:grid;align-items:end;min-height:400px;padding:130px 0 calc(var(--baja) + 50px);color:#fff;
   background:linear-gradient(in oklab,var(--noche) calc(100% - var(--baja) - 40px),var(--medio) calc(100% - var(--baja)/2 - 20px),var(--claro))}
 .cabeza>img{position:absolute;inset:0;z-index:-2;width:100%;height:calc(100% - var(--baja));object-fit:cover;object-position:50% var(--y,50%);-webkit-mask:linear-gradient(transparent,#000 110px,#000 48%,transparent);mask:linear-gradient(transparent,#000 110px,#000 48%,transparent)}
-.cabeza::before{content:"";position:absolute;inset:0 0 var(--baja);z-index:-1;background:linear-gradient(transparent 12%,rgb(33 21 20/.72) 44%,rgb(33 21 20/.9) 66%,transparent)}
+.cabeza::before{content:"";position:absolute;inset:0 0 var(--baja);z-index:-1;background:linear-gradient(transparent 12%,rgb(0 0 0/.72) 44%,rgb(0 0 0/.9) 66%,transparent)}
 .cabeza .ancho{width:100%}
 .bajada{font-size:1.2rem;color:rgb(255 255 255/.9);margin-top:16px;max-width:40ch}
 .estado{display:flex;align-items:center;gap:10px;font-weight:600;margin-top:18px;min-height:1.5em}
@@ -38,9 +38,9 @@ nav{position:relative}
 
 .botones{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .boton{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:4px;background:var(--acento);color:#fff;border:1px solid var(--acento);text-decoration:none;font-weight:600;transition:background .15s,color .15s,scale .15s var(--suelta)}
-.boton:hover{background:#7c1c16}.boton:active{scale:.97;transition-duration:.08s}
+.boton:hover{background:#98100a}.boton:active{scale:.97;transition-duration:.08s}
 .boton.claro{background:var(--claro);border-color:var(--claro);color:var(--tinta)}.boton.claro:hover{background:var(--velo)}
-.boton.linea{background:none;border-color:currentColor;color:inherit}.boton.linea:hover{background:rgb(163 42 34/.16)}
+.boton.linea{background:none;border-color:currentColor;color:inherit}.boton.linea:hover{background:rgb(255 255 255/.16)}
 .boton.chico{min-height:44px;padding:0 16px}
 
 .bloque{padding-block:24px 80px}
@@ -49,13 +49,48 @@ nav{position:relative}
 .enlace{font-weight:600;padding:10px 0;text-underline-offset:5px}
 .grande-texto{font-size:1.25rem;line-height:1.5;color:var(--suave);margin-top:18px;max-width:38ch;overflow-wrap:anywhere}
 .par{display:grid;gap:36px}
-.par>img,.galeria img,.destacados img{border-radius:4px}
+.par>img,.galeria img{border-radius:4px}
 .par>img{width:100%;aspect-ratio:4/3;object-fit:cover}
 
-.destacados{list-style:none;margin:0;padding:0;display:grid;gap:28px}
+/* Tira que se desliza con el dedo; las fichas cambian la parte de la carta. */
+.fichas{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px 20px;padding:4px 20px}
+.fichas button{flex:none;min-height:44px;padding:0 18px;border:1px solid var(--linea);border-radius:4px;background:none;color:inherit;font:600 1rem Figtree,sans-serif;cursor:pointer;transition:background .2s,color .2s,border-color .2s,scale .15s}
+.fichas button:hover{border-color:var(--acento)}.fichas button:active{scale:.96}
+.fichas button[aria-pressed=true]{background:var(--acento);border-color:var(--acento);color:#fff}
+.destacados{list-style:none;margin:0 -20px;padding:0 20px 8px;display:grid;grid-auto-flow:column;grid-auto-columns:min(72%,300px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:20px;scrollbar-width:none}
+.destacados li{scroll-snap-align:start}
 .destacados a{display:grid;grid-template-columns:1fr auto;gap:12px 16px;text-decoration:none}
-.destacados img{grid-column:1/-1;width:100%;aspect-ratio:4/3;object-fit:cover;transition:filter .2s}
-.destacados a:hover img{filter:brightness(1.08)}.destacados a:hover .name{text-decoration:underline;text-underline-offset:4px}
+.foto{grid-column:1/-1;overflow:clip;border-radius:4px;aspect-ratio:4/5}
+.foto img{width:100%;height:100%;object-fit:cover;transition:scale .6s var(--suelta)}
+.destacados a:hover img{scale:1.05}.destacados a:hover .name{text-decoration:underline;text-underline-offset:4px}
+.anda .destacados li{animation:servir .55s var(--suelta) calc(var(--i)*80ms) both}
+@keyframes servir{from{opacity:0;transform:translateX(48px)}}
+
+/* La pizarra del almuerzo: al llegar se dibuja y se escribe sola, como los muros del local. */
+.pizarra{position:relative;display:grid;gap:26px;padding:34px 22px 30px;border:10px solid #4a2c1a;border-radius:6px;color:#f4f1ea;font-family:"Patrick Hand",Figtree,sans-serif;
+  background:radial-gradient(60% 40% at 25% 20%,rgb(255 255 255/.09),transparent),radial-gradient(50% 45% at 80% 75%,rgb(255 255 255/.07),transparent),#1b1d1c}
+.pizarra h2,.pizarra b{font-family:"Cabin Sketch","Zilla Slab",sans-serif;font-weight:700;letter-spacing:0}
+.pizarra h2{font-size:clamp(2.5rem,2rem + 2.6vw,4.2rem);line-height:1}
+.menus{display:grid;gap:22px}
+.pizarra h3{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0;padding-bottom:4px;border-bottom:2px dotted rgb(255 255 255/.4);font-size:clamp(1.4rem,6.2vw,1.65rem);font-weight:400;line-height:1.2}
+.pizarra b{font-size:1.9rem;color:#ffd27a}
+.menus p{font-size:1.25rem;margin-top:6px;color:rgb(244 241 234/.86)}
+.hoy{font-size:1.4rem;color:#ff9d8f}
+.pizarra .botones{margin:0}.pizarra .boton{font-family:Figtree,sans-serif}.pizarra :focus-visible{outline-color:#fff}
+.tiza{fill:none;stroke:#f4f1ea;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:.92}
+.taza{width:104px}.plato{width:150px;justify-self:center}
+.tiza path{stroke-dasharray:1}
+.anda .pizarra:not(.escrita) .tiza path{stroke-dashoffset:1}
+.anda .escrita .tiza path{animation:dibujar .7s ease-in-out both}
+.escrita .tiza path:nth-of-type(2){animation-delay:.35s!important}.escrita .tiza path:nth-of-type(3){animation-delay:.6s!important}.escrita .tiza path:nth-of-type(4){animation-delay:.8s!important}
+.escrita .plato path{animation-delay:1.6s}
+@keyframes dibujar{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.anda .pizarra :is(h2,.menus>div,.hoy){clip-path:inset(-10% 100% -10% 0)}
+.anda .escrita :is(h2,.menus>div,.hoy){animation:escribir .9s cubic-bezier(.45,.1,.5,.95) .5s both}
+.anda .escrita .menus>div{animation-delay:1s}.anda .escrita .menus>div+div{animation-delay:1.5s}.anda .escrita .hoy{animation-delay:2s}
+@keyframes escribir{to{clip-path:inset(-10% -2% -10% 0)}}
+.anda .escrita .vapor{animation:vapor 3.2s ease-in-out 1.6s 4}
+@keyframes vapor{50%{opacity:.35;transform:translateY(-5px)}}
 
 /* Si el panel se demora, a los 0,6 s se avisa en vez de dejar el espacio en blanco. */
 #lista:empty::before{content:"Cargando la carta…";color:var(--suave);animation:aparecer .3s .6s both}
@@ -103,60 +138,37 @@ footer{color:rgb(255 255 255/.8);background:linear-gradient(in oklab,var(--claro
   .bloque{padding-block:48px 110px}
   .par{grid-template-columns:1fr 1fr;gap:72px;align-items:center}.par.arriba{align-items:stretch}
   .par>img{aspect-ratio:5/4}
-  .destacados{grid-template-columns:repeat(3,1fr)}
+  .destacados,.fichas{margin-inline:0;padding-inline:0}.destacados{grid-auto-columns:calc((100% - 48px)/3);gap:24px;scroll-padding:0}
+  .pizarra{grid-template-columns:1fr auto;gap:30px 56px;padding:56px 60px 50px;border-width:14px}
+  .pizarra h2{grid-column:1;align-self:center}.taza{grid-column:2;grid-row:1;width:150px}.menus{grid-column:1/-1;grid-template-columns:1fr 1fr;gap:56px}
+  .hoy{grid-column:1;align-self:end}.pizarra .botones{grid-column:1}.plato{grid-column:2;grid-row:3/5;width:190px}
   .productos{grid-template-columns:1fr 1fr;column-gap:64px}
   .cuidados{grid-template-columns:repeat(3,1fr)}
   .galeria{grid-template-columns:2fr 1fr 1fr;gap:16px}.galeria img,.galeria img:first-child{grid-column:auto;aspect-ratio:auto;height:340px}
   .resenas{grid-template-columns:1fr 1fr;gap:64px}.primera{grid-column:1/-1}
 }
-/* Recorrido de la portada. Sin .anda (movimiento reducido o sin JS) queda la primera foto fija. */
-.escenario{position:relative;isolation:isolate;overflow:clip;height:calc(100svh - 66px);min-height:560px;color:#fff;background:var(--noche)}
-.escenario>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.escenario::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--noche),transparent 110px,transparent 20%,rgb(33 21 20/.45) 40%,rgb(33 21 20/.82) 62%,var(--noche))}
-.escena{position:absolute;inset:auto 0 calc(var(--menu) + 28px);z-index:1;width:100%;max-width:1180px;margin-inline:auto;padding-inline:20px}
-.escenario :focus-visible{outline-color:#fff}
-html:not(.anda) :is(.escenario>img:not(:nth-of-type(3)),.escena~.escena){display:none}
-#barra{list-style:none;margin:14px 0 0;padding:0;max-width:520px}
-#barra li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-top:1px solid rgb(255 255 255/.28);font-size:1.2rem}
+/* Portada: el logo al centro. Al entrar, sus dos cuadros tapan la pantalla y se achican hasta quedar en su lugar. */
+.entrada{display:grid;justify-items:center;align-content:center;min-height:calc(100svh - 66px);padding:40px 20px calc(var(--menu) + 40px);text-align:center;color:#fff;background:var(--noche);overflow:clip;position:relative;isolation:isolate}
+/* El salón de fondo: después del logo se prenden las lámparas. */
+.luces{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;object-position:62% 50%;opacity:.42;filter:blur(1.5px) saturate(1.15);-webkit-mask:linear-gradient(transparent,#000 22%,#000 60%,transparent);mask:linear-gradient(transparent,#000 22%,#000 60%,transparent)}
+.anda .luces{animation:prender 1.5s linear 1.3s both}
+@keyframes prender{0%{opacity:0;transform:scale(1.06)}18%{opacity:.2}28%{opacity:.08}100%{opacity:.42;transform:none}}
+.entrada h1{width:min(74vw,520px,80svh);line-height:0}
+.entrada svg{width:100%;overflow:visible}
+.entrada .lema{font:600 clamp(1.7rem,1.3rem + 1.6vw,2.6rem)/1.1 "Zilla Slab",sans-serif;margin-top:44px;text-wrap:balance}
+.entrada .botones{justify-content:center}.entrada .bajada{text-wrap:balance}
+.entrada :focus-visible{outline-color:#fff}
+.rojo,.morado{transform-box:fill-box}.rojo{transform-origin:100% 60%}.morado{transform-origin:0 60%}
+.anda :is(.rojo,.morado){animation:cuadro 1s cubic-bezier(.76,0,.24,1) .15s both}
+.anda .letras{animation:aparecer .5s var(--suelta) .95s both}
+.anda .entrada>p{animation:aparecer .6s var(--suelta) 1.1s both}.anda .entrada>p:nth-of-type(n+3){animation-delay:1.2s}
+@keyframes cuadro{from{transform:scale(28)}}
 .salida{padding-top:200px;background:linear-gradient(in oklab,var(--noche),var(--medio) 95px,var(--claro) 190px)}
-
-.anda .camino{height:270svh;view-timeline:--camino block;view-timeline-inset:66px 0px}
-.anda .escenario{position:sticky;top:66px}
-/* Todo depende de cuánto se ha bajado (de 0 a 1), solo con escala, posición y opacidad: lo que el celular mueve sin esfuerzo. */
-.anda :is(.escenario>img,.escena){animation:1s linear calc(var(--p,0)*-1s) both paused;will-change:transform,opacity}
-.anda .escenario>img:nth-of-type(3){animation-name:salon;transform-origin:44% 62%}
-.anda .escenario>img:nth-of-type(2){animation-name:barra;transform-origin:44% 60%}
-.anda .escenario>img:nth-of-type(1){animation-name:mesa;transform-origin:60% 62%}
-.anda .escena:nth-of-type(1){animation-name:sale}
-.anda .escena:nth-of-type(2){animation-name:pasa}
-.anda .escena:nth-of-type(3){animation-name:queda}
-@supports(animation-timeline:view()){
-  .anda :is(.escenario>img,.escena){animation-delay:0s;animation-play-state:running;animation-timeline:--camino;animation-range:contain}
-}
-@keyframes salon{28%{opacity:1}44%,100%{transform:scale(1.75);opacity:0;visibility:hidden}}
-@keyframes barra{0%,24%{transform:none}62%{opacity:1}78%,100%{transform:scale(1.5);opacity:0;visibility:hidden}}
-@keyframes mesa{0%,58%{transform:none}100%{transform:scale(1.16)}}
-@keyframes sale{0%,12%{opacity:1;transform:none}26%,100%{opacity:0;transform:translateY(-28px);visibility:hidden}}
-@keyframes pasa{0%,25%{opacity:0;transform:translateY(28px);visibility:hidden}37%,60%{opacity:1;transform:none;visibility:visible}72%,100%{opacity:0;transform:translateY(-28px);visibility:hidden}}
-@keyframes queda{0%,71%{opacity:0;transform:translateY(28px);visibility:hidden}84%,100%{opacity:1;transform:none;visibility:visible}}
-
-@media(min-width:820px){.escena{padding-inline:40px;bottom:56px}}
-/* Pantalla baja (celular acostado o muy chico): no cabe el recorrido. Queda la primera foto y el alto lo pone el texto. */
-@media(max-height:599px){
-  .anda .camino{height:auto}
-  .escenario,.anda .escenario{position:relative;top:0;height:auto;min-height:0}
-  .escenario>img:not(:nth-of-type(3)),.escena~.escena{display:none}
-  .anda :is(.escenario>img,.escena){animation:none!important}
-  .escena{position:relative;inset:auto;padding-block:48px calc(var(--menu) + 28px)}
-  h1{font-size:2.3rem}
-}
 
 /* Detalles */
 .sube{opacity:0;transform:translateY(22px);transition:opacity .5s var(--suelta) calc(var(--i)*60ms),transform .6s var(--suelta) calc(var(--i)*60ms)}
 :is(.par>img,.galeria img).sube:not(.visto){transform:scale(.95)}
 .sube.visto{opacity:1;transform:none}
-.anda .escena:first-of-type>*{animation:aparecer .6s var(--suelta) both}
-.anda .escena:first-of-type>:nth-child(2){animation-delay:.07s}.anda .escena:first-of-type>:nth-child(3){animation-delay:.14s}.anda .escena:first-of-type>:nth-child(4){animation-delay:.21s}
 .anda .cabeza>img{animation:llegar 1.2s var(--suelta)}
 .anda .cabeza .ancho>*{animation:aparecer .6s var(--suelta) both}.anda .cabeza .ancho>:nth-child(n+2){animation-delay:.08s}
 .anda .status-dot:not(.closed){position:relative}
@@ -170,7 +182,6 @@ header{view-transition-name:barra}nav{view-transition-name:menu}
 ::view-transition-new(root){animation:.35s var(--suelta) both venir}
 @keyframes irse{to{opacity:0}}
 @keyframes venir{from{opacity:0;transform:translateX(var(--lado,0))}}
-@media(prefers-reduced-motion:reduce){.boton,.riel,.destacados img{transition:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+@media(prefers-reduced-motion:reduce){.boton,.riel,.foto img,.fichas button{transition:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 
 .nota{font-weight:600;margin-top:14px}.precio-falta{color:var(--suave);font-weight:500;font-size:1rem}
-.escena .botones{margin-top:20px}
