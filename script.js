@@ -1,6 +1,6 @@
 // Si el panel responde, manda su carta; si no, se usa esta.
 const MENU = window.DATOS?.menu || {
- "0": {
+ "promociones": {
   "label": "Promociones",
   "items": [
    {
@@ -29,7 +29,7 @@ const MENU = window.DATOS?.menu || {
    }
   ]
  },
- "1": {
+ "cafe": {
   "label": "Café y chocolate",
   "items": [
    {
@@ -76,7 +76,7 @@ const MENU = window.DATOS?.menu || {
    }
   ]
  },
- "2": {
+ "pasteleria": {
   "label": "Pastelería",
   "items": [
    {
@@ -109,7 +109,7 @@ const MENU = window.DATOS?.menu || {
    }
   ]
  },
- "3": {
+ "sandwiches": {
   "label": "Sándwiches",
   "items": [
    {
@@ -132,7 +132,7 @@ const MENU = window.DATOS?.menu || {
    }
   ]
  },
- "4": {
+ "frios": {
   "label": "Fríos",
   "items": [
    {
@@ -203,6 +203,19 @@ if (partes.length) {
   servir(deAhora || partes[0]);
   const b = fichas.querySelector('[aria-pressed=true]'); fichas.scrollLeft = b.offsetLeft - 20;
 } else tira.closest('.bloque').hidden = true;
+// Pizarra: si el dueño cargó los fondos de hoy en su panel, se escriben con nombre.
+const deHoy = window.DATOS?.almuerzo?.platos;
+if (deHoy) {
+  const ul = crear('ul', '');
+  for (const i of deHoy) {
+    const li = crear('li', '');
+    if (i.img) { const im = crear('img', ''); ponerFoto(im, i.img); li.append(im); }
+    li.append(crear('span', '', i.n + (i.d ? ', ' + i.d[0].toLowerCase() + i.d.slice(1) : '') + (i.p ? ' ' + precio(i.p) : ''))); ul.append(li);
+  }
+  document.getElementById('hoy').replaceChildren(crear('h3', '', 'Fondos de hoy'), ul);
+  const b = document.getElementById('fondo');
+  b.textContent = 'Pedir mi almuerzo'; b.href = 'https://wa.me/56941465658?text=' + encodeURIComponent('Hola, quiero pedir almuerzo para hoy');
+}
 if (document.documentElement.classList.contains('anda')) {
   // Los bloques suben suave la primera vez que se ven, uno tras otro dentro de su grupo.
   const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }, { rootMargin: '0px 0px -8% 0px' });

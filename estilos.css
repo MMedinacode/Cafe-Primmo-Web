@@ -76,6 +76,7 @@ nav{position:relative}
 .pizarra b{font-size:1.9rem;color:#ffd27a}
 .menus p{font-size:1.25rem;margin-top:6px;color:rgb(244 241 234/.86)}
 .hoy{font-size:1.4rem;color:#ff9d8f}
+.hoy ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}.hoy li{display:flex;align-items:center;gap:12px;overflow-wrap:anywhere}.hoy li::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:#ffd27a}.hoy li:has(img)::before{display:none}.hoy img{width:64px;height:64px;border-radius:50%;object-fit:cover}
 .pizarra .botones{margin:0}.pizarra .boton{font-family:Figtree,sans-serif}.pizarra :focus-visible{outline-color:#fff}
 .tiza{fill:none;stroke:#f4f1ea;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:.92}
 .taza{width:104px}.plato{width:150px;justify-self:center}

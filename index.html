@@ -14,7 +14,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@600&amp;family=Figtree:wght@400;500;600&amp;family=Cabin+Sketch:wght@700&amp;family=Patrick+Hand&amp;display=swap">
-<link rel="stylesheet" href="estilos.css">
+<link rel="stylesheet" href="estilos.css?v=2">
+<link id="datos-panel" rel="preload" as="script" href="https://panel.matias-medinam26.workers.dev/l/primmo/datos.js">
 <script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.documentElement.classList.add('anda')</script>
 </head>
 <body>
@@ -52,11 +53,11 @@
         <svg class="tiza taza" viewBox="0 0 130 130" aria-hidden="true"><path pathLength="1" d="M22 62h70c1 30-9 48-35 48S21 92 22 62z"/><path pathLength="1" d="M91 70c24-5 25 27-5 27"/><path pathLength="1" d="M10 119c22 9 72 9 94 0"/><g class="vapor"><path pathLength="1" d="M40 50c-9-11 9-17 0-30"/><path pathLength="1" d="M57 48c-9-13 9-20 0-36"/><path pathLength="1" d="M74 50c-9-11 9-17 0-30"/></g></svg>
         <h2>Almuerzo resuelto</h2>
         <div class="menus">
-          <div><h3><span>Menú Ejecutivo</span><b>$10.900</b></h3><p>Entrada, fondo a elección, postre, iced tea y café.</p></div>
-          <div><h3><span>Menú Exprés</span><b>$7.200</b></h3><p>Uno de los cinco fondos del día. Con iced tea, $700 más.</p></div>
+          <div><h3><span>Menú Ejecutivo</span><b data-editable="ejecutivo_precio">$10.900</b></h3><p data-editable="ejecutivo">Entrada, fondo a elección, postre, iced tea y café.</p></div>
+          <div><h3><span>Menú Exprés</span><b data-editable="expres_precio">$7.200</b></h3><p data-editable="expres">Uno de los cinco fondos del día. Con iced tea, $700 más.</p></div>
         </div>
-        <p class="hoy">Cinco fondos a elección, que van rotando</p>
-        <p class="botones"><a class="boton claro" href="https://wa.me/56941465658?text=Hola%2C%20%C2%BFqu%C3%A9%20fondos%20tienen%20hoy%20en%20el%20Men%C3%BA%20Ejecutivo%3F" target="_blank" rel="noopener">Preguntar el fondo de hoy</a></p>
+        <div class="hoy" id="hoy">Cinco fondos a elección, que van rotando</div>
+        <p class="botones"><a class="boton claro" href="https://wa.me/56941465658?text=Hola%2C%20%C2%BFqu%C3%A9%20fondos%20tienen%20hoy%20en%20el%20Men%C3%BA%20Ejecutivo%3F" target="_blank" rel="noopener" id="fondo">Preguntar el fondo de hoy</a></p>
         <svg class="tiza plato" viewBox="0 0 170 130" aria-hidden="true"><path pathLength="1" d="M85 20a45 45 0 1 0 .1 0z"/><path pathLength="1" d="M85 36a29 29 0 1 0 .1 0z"/><path pathLength="1" d="M18 22v26c0 9 14 9 14 0V22M25 22v88"/><path pathLength="1" d="M146 110V22c-12 8-13 38-1 46"/></svg>
       </div>
       <div class="club">
@@ -136,8 +137,15 @@
   </div>
 </footer>
 <script src="paginas.js"></script>
-<script src="script.js"></script>
-<script>window.HORARIO={"dias": ["07:30 - 19:00", "07:30 - 19:00", "07:30 - 19:00", "07:30 - 19:00", "07:30 - 19:00", "Cerrado", "09:30 - 16:00"], "fuente": "Google Maps, 28-12-2026 (sábado por confirmar: su carta en línea dice 9:30 a 16:00)"};</script>
-<script src="horario.js"></script>
+<script>
+// El panel tiene 3 segundos para mandar la carta; si no alcanza, la página sigue con la que trae escrita.
+(async () => {
+  const cargar = src => new Promise(r => { const s = document.createElement('script'); s.onload = s.onerror = r; s.src = src; document.body.append(s); });
+  await Promise.race([cargar(document.getElementById('datos-panel').href), new Promise(r => setTimeout(r, 3000))]);
+  await cargar('script.js?v=2');
+  window.HORARIO = window.DATOS?.horario || {"dias": ["07:30 - 19:00", "07:30 - 19:00", "07:30 - 19:00", "07:30 - 19:00", "07:30 - 19:00", "Cerrado", "09:30 - 16:00"], "fuente": "Google Maps, 28-12-2026 (sábado por confirmar: su carta en línea dice 9:30 a 16:00)"};
+  cargar('horario.js');
+})();
+</script>
 </body>
 </html>
