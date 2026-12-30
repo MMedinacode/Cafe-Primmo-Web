@@ -206,10 +206,14 @@ if (partes.length) {
 if (document.documentElement.classList.contains('anda')) {
   // Los bloques suben suave la primera vez que se ven, uno tras otro dentro de su grupo.
   const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('visto'); io.unobserve(e.target); } }, { rootMargin: '0px 0px -8% 0px' });
-  for (const e of document.querySelectorAll('.salida .titular,.fichas,.par>*,.velo h2:not(.pizarra h2),.cuidados>div,.galeria img,#lista h2,.menu-item,.resenas figure')) {
+  for (const e of document.querySelectorAll('.salida .titular,.fichas,.par>*,.club h2,.cuidados>div,.galeria img,#lista h2,.menu-item,.resenas figure')) {
     e.style.setProperty('--i', [...e.parentNode.children].indexOf(e) % 4);
     e.classList.add('sube'); io.observe(e);
   }
-  const p = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { document.querySelector('.pizarra').classList.add('escrita'); p.disconnect(); } }, { rootMargin: '0px 0px -30% 0px' });
-  p.observe(document.querySelector('.pizarra'));
+  // La pizarra se escribe y los cuadros del club se juntan recién cuando se llega a ellos.
+  for (const [q, clase] of [['.pizarra', 'escrita'], ['.club', 'llena']]) {
+    const e = document.querySelector(q);
+    const p = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { e.classList.add(clase); p.disconnect(); } }, { rootMargin: '0px 0px -30% 0px' });
+    p.observe(e);
+  }
 }

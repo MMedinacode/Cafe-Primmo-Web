@@ -92,6 +92,17 @@ nav{position:relative}
 .anda .escrita .vapor{animation:vapor 3.2s ease-in-out 1.6s 4}
 @keyframes vapor{50%{opacity:.35;transform:translateY(-5px)}}
 
+/* Club Primmo: los cuadros del logo se van juntando hasta llegar al café. */
+.club{display:grid;gap:32px;margin-top:72px}
+.puntos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:min(100%,300px);justify-self:center}
+.puntos>*{aspect-ratio:1;width:100%}
+.puntos i{background:#e81f17}.puntos i:nth-child(even){background:#5325a5}
+.puntos svg{padding:12%;fill:none;stroke:var(--tinta);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.anda .club:not(.llena) .puntos>*{opacity:0}
+.anda .llena .puntos>*{animation:juntar .5s cubic-bezier(.34,1.36,.64,1) both}
+.llena .puntos>:nth-child(2){animation-delay:110ms!important}.llena .puntos>:nth-child(3){animation-delay:220ms!important}.llena .puntos>:nth-child(4){animation-delay:330ms!important}.llena .puntos>:nth-child(5){animation-delay:440ms!important}.llena .puntos>:nth-child(6){animation-delay:550ms!important}.llena .puntos>:nth-child(7){animation-delay:660ms!important}.llena .puntos>:nth-child(8){animation-delay:770ms!important}.llena .puntos>:nth-child(9){animation-delay:880ms!important}
+@keyframes juntar{from{opacity:0;transform:scale(.3)}}
+
 /* Si el panel se demora, a los 0,6 s se avisa en vez de dejar el espacio en blanco. */
 #lista:empty::before{content:"Cargando la carta…";color:var(--suave);animation:aparecer .3s .6s both}
 #lista h2{margin:44px 0 12px}#lista h2:first-child{margin-top:0}
@@ -136,6 +147,7 @@ footer{color:rgb(255 255 255/.8);background:linear-gradient(in oklab,var(--claro
   nav{display:flex;gap:6px}nav a{padding-inline:14px}
   .cabeza{--baja:130px;min-height:540px;padding-bottom:190px}
   .bloque{padding-block:48px 110px}
+  .club{grid-template-columns:1fr 1fr;gap:72px;align-items:center;margin-top:110px}
   .par{grid-template-columns:1fr 1fr;gap:72px;align-items:center}.par.arriba{align-items:stretch}
   .par>img{aspect-ratio:5/4}
   .destacados,.fichas{margin-inline:0;padding-inline:0}.destacados{grid-auto-columns:calc((100% - 48px)/3);gap:24px;scroll-padding:0}
